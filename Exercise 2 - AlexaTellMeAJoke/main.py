@@ -28,4 +28,18 @@ joke_placeholder.place(x=20 ,y=205)
 punchline_placeholder = tk.Label(text="", wraplength=250, font=("Comic Sans MS",12), bg="#ffffff")
 punchline_placeholder.place(x=20 ,y=280)
 
+# -=- pulls jokes from file -=-
+def joke_loader():
+    joke_file = Path(__file__).parent / "randomJokes.txt"
+    jokes = []
+    with open(joke_file, "r") as file:
+        for line in file:
+            line = line.strip()
+            if line.startswith("- "):
+                line = line[2:]
+            if "?" in line:
+                setup, punchline = line.split("?", 1)
+                jokes.append((setup.strip() + "?", punchline.strip()))
+    return jokes
+
 root.mainloop()     
