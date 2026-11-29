@@ -33,3 +33,23 @@ def load_students():
 def save_students(students):
     with open("studentMarks.json", "w") as file:
         json.dump({"marks": students}, file, indent=4)
+
+# method behind calculating results for the display of records
+def calculate_results(student):
+    total = sum(student["course"])
+    overall = total + int(student["exam"])
+    percentage = overall / 160 * 100
+
+    if percentage >= 70:
+        grade = "A"
+    elif percentage >= 60:
+        grade = "B"
+    elif percentage >= 50:
+        grade = "C"
+    elif percentage >= 40:
+        grade = "D"
+    else:
+        grade = "F"
+
+    return total, overall, percentage, grade
+root.mainloop()
