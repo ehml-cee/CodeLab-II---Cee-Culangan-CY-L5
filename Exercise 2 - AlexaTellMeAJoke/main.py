@@ -61,5 +61,9 @@ def joke_generator():
     joke_placeholder.config(text=joke_rn[0])
     punchline_placeholder.config(text="")
 
+# -=- displays the punchline of the joke -=-
+def punchline_generator():
+    if joke_rn is not None:
+        punchline_placeholder.config(text=joke_rn[1])
 
 root.mainloop()     
