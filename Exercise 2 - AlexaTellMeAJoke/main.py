@@ -66,4 +66,32 @@ def punchline_generator():
     if joke_rn is not None:
         punchline_placeholder.config(text=joke_rn[1])
 
+# -=- function to switch joke btn to punchline btn -=-
+def clickUno():
+    joke_btn.place_forget()
+    punchline_btn.place(x=305 ,y=349)
+
+# -=- function to switch punchline btn to joke btn -=-
+def clickDos():
+    punchline_btn.place_forget()
+    joke_btn.place(x=305 ,y=349)
+
+# -=- buttons
+joke_btn = tk.Button(
+    text="Tell me a joke",  
+    command= lambda: [joke_generator(), clickUno()], 
+    font=("Comic Sans MS", 12), 
+    bg="#FA5B20", bd=0)
+joke_btn.place(x=305 ,y=349)
+
+punchline_btn = tk.Button(
+    text="Tell Me!", 
+    command=lambda: [punchline_generator(), clickDos()], 
+    font=("Comic Sans MS", 12), 
+    bg="#FA5B20", bd=0)
+
+quit_btn = tk.Button(text="Quit", command=root.destroy, font=(12))
+quit_btn.pack(pady=(550,20), padx=(350,0))
+
+
 root.mainloop()     
