@@ -50,4 +50,16 @@ except OSError as error:
 
 joke_rn = None
 
+# -=- displays the jokes -=-
+def joke_generator():
+    global joke_rn
+    if not jokes:
+        messagebox.showerror("no jokes found :/", parent=root)
+        return
+    choices = [joke for joke in jokes if joke != joke_rn]
+    joke_rn = random.choice(choices or jokes)
+    joke_placeholder.config(text=joke_rn[0])
+    punchline_placeholder.config(text="")
+
+
 root.mainloop()     
