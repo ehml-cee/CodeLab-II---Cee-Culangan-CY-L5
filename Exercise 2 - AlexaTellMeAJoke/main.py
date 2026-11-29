@@ -42,4 +42,12 @@ def joke_loader():
                 jokes.append((setup.strip() + "?", punchline.strip()))
     return jokes
 
+try:
+    jokes = joke_loader()
+except OSError as error:
+    jokes = []
+    messagebox.showerror(f"Hm? There seems to be a problem.:\n{error}", parent=root)
+
+joke_rn = None
+
 root.mainloop()     
