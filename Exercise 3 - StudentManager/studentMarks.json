@@ -1,0 +1,64 @@
+{
+    "marks":[
+        {
+            "code": "1345",
+            "name": "John Curry",
+            "course": [8, 15, 7],
+            "exam": "45"
+        },
+        {
+            "code": "2345",
+            "name": "Sam Sturtivant",
+            "course": [14, 15, 14],
+            "exam": "77"
+        },
+        {
+            "code": "9876",
+            "name": "Lee Scott",
+            "course": [17, 11, 16],
+            "exam": "99"
+        },
+        {
+            "code": "3724",
+            "name": "Matt Thompson",
+            "course": [19, 15, 11],
+            "exam": "81"
+        },
+        {
+            "code": "1212",
+            "name": "Ron Herrema",
+            "course": [14, 17, 18],
+            "exam": "66"
+        },
+        {
+            "code": "8439",
+            "name": "Jake Hobbs",
+            "course": [10, 11, 10],
+            "exam": "43"
+        },
+        {
+            "code": "2344",
+            "name": "Jo Hyde",
+            "course": [6, 15 , 10],
+            "exam": "55"
+        },
+        {
+            "code": "9384",
+            "name": "Gareth Southgate",
+            "course": [5, 6, 8],
+            "exam": "33"
+        },
+        {
+            "code": "8327",
+            "name": "Alan Shearer",
+            "course": [20, 20, 20],
+            "exam": "100"
+        },
+        {
+            "code": "2983",
+            "name": "Les Ferdinand",
+            "course": [15, 17, 18],
+            "exam": "92"
+        }
+    ]
+}
