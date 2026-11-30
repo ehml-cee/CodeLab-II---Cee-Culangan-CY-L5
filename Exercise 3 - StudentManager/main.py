@@ -7,6 +7,7 @@ import json
 root = tk.Tk()
 root.title("Student Records")
 root.geometry("800x550")
+root.configure(bg="#cfcfcf")
 
 logo_path = Path(__file__).parent / "id.png"
 logo_image = ImageTk.PhotoImage(Image.open(logo_path))
@@ -17,7 +18,7 @@ columns = {
     "Name": ("Name", 180),
     "Course Total": ("Course Total", 130),
     "Exam Score": ("Exam Score", 120),
-    "Percentage": ("Overall Percentage", 150),
+    "Percentage": ("Overall (%)", 150),
     "Grade": ("Grade", 80)
 }
 
@@ -58,12 +59,16 @@ def display_students(students=None):
     for row in student_table.get_children():
         student_table.delete(row)
 
-    for s in students if students is not None else load_students():
+    for i, s in enumerate(students if students is not None else load_students()):
         total, overall, percentage, grade = calculate_results(s)
+
+        tag = "blue" if i % 2 == 0 else "light_blue"
+
         student_table.insert("", "end", values=(
             s["code"], s["name"], total, s["exam"],
             f"{percentage:.1f}%", grade
-        ))
+        ), tags=(tag,))
+
 # method for finding student records
 def find_student(value):
     return [s for s in load_students()
@@ -71,45 +76,94 @@ def find_student(value):
             or s["name"].lower() == value.lower()]
 
 # Id Card pop up
+
+# Student ID Card pop up
 def show_student_card(student):
     total, overall, percentage, grade = calculate_results(student)
 
     card = tk.Toplevel(root)
     card.title("Student ID Card")
-    card.geometry("550x300")
+    card.geometry("700x430")
     card.resizable(False, False)
     card.configure(bg="#E8E8E8")
 
-    frame = tk.Frame(card, bg="white", bd=1, relief="solid")
-    frame.place(x=25, y=25, width=500, height=200)
+    # Main student information section
+    top_frame = tk.Frame(card, bg="#e3f2fd", bd=2, relief="solid")
+    top_frame.place(x=15, y=15, width=670, height=245)
 
-    left = tk.Frame(frame, bg="#243B55")
-    left.place(x=0, y=0, width=230, height=196)
+    # Student photo area
+    photo_frame = tk.Frame(top_frame, bg="#e3f2fd",
+                           bd=1, relief="solid")
+    photo_frame.place(x=10, y=10, width=150, height=215)
 
-    tk.Label(left, text=student["name"], font=("Arial", 18, "bold"),
-             bg="#243B55", fg="white", wraplength=200).pack(pady=(70, 10))
+    # Placeholder for student picture
+    initials = "".join(word[0].upper()
+                       for word in student["name"].split()[:2])
 
-    tk.Label(left, text=f"ID: {student['code']}", font=("Arial", 12),
-             bg="#243B55", fg="white").pack()
+    tk.Label(photo_frame, text=initials,
+             font=("Arial", 35, "bold"),
+             bg="#E3f2fd", fg="#243B55").place(
+                 relx=0.5, rely=0.5, anchor="center")
 
-    right = tk.Frame(frame, bg="white")
-    right.place(x=245, y=10, width=240, height=180)
+    # Student details
+    info_frame = tk.Frame(top_frame, bg="#e3f2fd")
+    info_frame.place(x=175, y=10, width=475, height=215)
 
-    tk.Label(right, text="ACADEMIC RESULTS",
-             font=("Arial", 13, "bold"), fg="#243B55",
-             bg="white").pack(anchor="w", pady=5)
+    tk.Label(info_frame, text="STUDENT INFORMATION",
+             font=("Arial", 13, "bold"),
+             bg="#e3f2fd", fg="#243B55").grid(
+                 row=0, column=0, columnspan=2,
+                 sticky="w", pady=5)
 
     details = [
-        f"Course Total: {total}",
-        f"Exam Score: {student['exam']}",
-        f"Overall Score: {overall}",
-        f"Percentage: {percentage:.1f}%",
-        f"Grade: {grade}"
+        ("Student ID:", student["code"]),
+        ("Full Name:", student["name"]),
+        ("Course Total:", total),
+        ("Exam Score:", student["exam"])
     ]
 
-    for detail in details:
-        tk.Label(right, text=detail, font=("Arial", 11),
-                 bg="white").pack(anchor="w", pady=3)
+    for i, (label, value) in enumerate(details):
+        tk.Label(info_frame, text=label,
+                 font=("Arial", 10),
+                 bg="#e2f2fd").grid(
+                     row=i + 1, column=0, sticky="w",
+                     padx=5, pady=6)
+
+        tk.Label(info_frame, text=str(value),
+                 font=("Arial", 10),
+                 bg="#c3e5fd", anchor="w",
+                 width=35, padx=5).grid(
+                     row=i + 1, column=1, sticky="w",
+                     padx=5, pady=6)
+
+    # Academic results section
+    result_frame = tk.LabelFrame(
+        card, text="Academic Results",
+        font=("Arial", 11, "bold"),
+        bg="#e3f2fd", fg="#243B55",
+        bd=2, relief="solid"
+    )
+    result_frame.place(x=15, y=275, width=670, height=140)
+
+    results = [
+        ("Overall Score:", overall),
+        ("Percentage:", f"{percentage:.1f}%"),
+        ("Grade:", grade)
+    ]
+
+    for i, (label, value) in enumerate(results):
+        tk.Label(result_frame, text=label,
+                 font=("Arial", 10),
+                 bg="#e3f2fd").grid(
+                     row=0, column=i * 2,
+                     padx=15, pady=20)
+
+        tk.Label(result_frame, text=str(value),
+                 font=("Arial", 10, "bold"),
+                 bg="#c3e5fd", width=12).grid(
+                     row=0, column=i * 2 + 1,
+                     padx=5, pady=20)
+
 
 # search function
 def search_student():
@@ -320,11 +374,11 @@ tk.Label(root, text="S.M.S", font=("Courier New", 22, "bold"),
          padx=20).pack(fill="x")
 
 # Buttons and search bar
-button_frame = tk.Frame(root)
-button_frame.pack(pady=10, fill="x")
+button_frame = tk.Frame(root, bg="#cfcfcf")
+button_frame.pack(pady=(20,0), fill="x")
 
 tk.Button(button_frame, text="Display All Students",
-          command=display_students, width=18).pack(side="left", padx=5)
+          command=display_students, width=18).pack(side="left", padx=(20,5))
 
 tk.Button(button_frame, text="Highest Score",
           command=highest_score, width=15).pack(side="left", padx=5)
@@ -333,7 +387,7 @@ tk.Button(button_frame, text="Lowest Score",
           command=lowest_score, width=15).pack(side="left", padx=5)
 
 tk.Button(button_frame, text="Search",
-          command=search_student, width=10).pack(side="right", padx=5)
+          command=search_student, width=10).pack(side="right", padx=(5,20))
 
 search_entry = tk.Entry(button_frame, width=22, font=("Arial", 10), fg="grey")
 search_entry.insert(0, "Enter ID or Name")
@@ -342,8 +396,36 @@ search_entry.bind("<FocusIn>", clear_placeholder)
 search_entry.bind("<FocusOut>", add_placeholder)
 search_entry.bind("<Return>", lambda event: search_student())
 
+# Student table settings
+style = ttk.Style()
+style.theme_use("clam")
+
+style.configure("Treeview",
+                background="#E3F2FD",
+                foreground="black",
+                fieldbackground="#E3F2FD",
+                rowheight=30)
+
+style.configure("Treeview.Heading",
+                background="#243B55",
+                foreground="white",
+                font=("Arial", 10, "bold"),
+                relief="flat",
+                borderwidth=0)
+
+style.map("Treeview.Heading",
+          relief=[("active", "flat")])
+
+style.map("Treeview",
+          background=[("selected", "#85C1E9")],
+          foreground=[("selected", "black")])
+
 # Student table
 student_table = ttk.Treeview(root, columns=list(columns.keys()), show="headings")
+
+# Alternating row colours
+student_table.tag_configure("blue", background="#B4D8F0")
+student_table.tag_configure("light_blue", background="#E3F2FD")
 
 for key, (heading, width) in columns.items():
     student_table.heading(key, text=heading)
@@ -353,7 +435,7 @@ student_table.pack(fill="both", expand=True, padx=20, pady=15)
 student_table.bind("<Double-1>", on_row_double_click)
 
 tk.Label(root, text="Double-click a student row to view their ID card.",
-         font=("Arial", 10, "italic")).pack(pady=5)
+         font=("Arial", 10, "italic"), bg="#cfcfcf").pack(pady=5)
 
 # Menu bar settings
 menu_bar = tk.Menu(root)

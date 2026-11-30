@@ -59,6 +59,22 @@
             "name": "Les Ferdinand",
             "course": [15, 17, 18],
             "exam": "92"
-        }
+        },
+        {
+            "code": "0235",
+            "name": "Brock Hampton",
+            "course": [12, 18, 10],
+            "exam": "75"
+        },        {
+            "code": "3875",
+            "name": "Doyl Dubber",
+            "course": [17, 14, 2],
+            "exam": "62"
+        },        {
+            "code": "0605",
+            "name": "Betty Croger",
+            "course": [15, 20, 13],
+            "exam": "78"
+        } 
     ]
 }
