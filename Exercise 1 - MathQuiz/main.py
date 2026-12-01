@@ -134,7 +134,7 @@ class MathQuiz:
             bg="#FFFFFF",
             fg="#397D16"
         )
-        self.question.place(x=110, y=100)
+        self.question.place(x=90, y=100)
 
         self.entry = tk.Entry(
             self.game,
@@ -251,8 +251,10 @@ class MathQuiz:
         else:
             self.correct = num1 - num2
 
+        question_font = 19 if self.maximum >= 1000 else 30
         self.question.config(
-            text=f"{num1} {operation} {num2} = ?"
+            text=f"{num1} {operation} {num2} = ?",
+            font=("Helvetica", question_font, "bold")
         )
 
         self.entry.delete(0, tk.END)
