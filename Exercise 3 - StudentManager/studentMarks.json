@@ -1,80 +1,154 @@
 {
-    "marks":[
+    "marks": [
         {
             "code": "1345",
             "name": "John Curry",
-            "course": [8, 15, 7],
+            "course": [
+                8,
+                15,
+                7
+            ],
             "exam": "45"
         },
         {
             "code": "2345",
             "name": "Sam Sturtivant",
-            "course": [14, 15, 14],
+            "course": [
+                14,
+                15,
+                14
+            ],
             "exam": "77"
         },
         {
             "code": "9876",
             "name": "Lee Scott",
-            "course": [17, 11, 16],
+            "course": [
+                17,
+                11,
+                16
+            ],
             "exam": "99"
         },
         {
             "code": "3724",
             "name": "Matt Thompson",
-            "course": [19, 15, 11],
+            "course": [
+                19,
+                15,
+                11
+            ],
             "exam": "81"
         },
         {
             "code": "1212",
             "name": "Ron Herrema",
-            "course": [14, 17, 18],
+            "course": [
+                14,
+                17,
+                18
+            ],
             "exam": "66"
         },
         {
             "code": "8439",
             "name": "Jake Hobbs",
-            "course": [10, 11, 10],
+            "course": [
+                10,
+                11,
+                10
+            ],
             "exam": "43"
         },
         {
             "code": "2344",
             "name": "Jo Hyde",
-            "course": [6, 15 , 10],
+            "course": [
+                6,
+                15,
+                10
+            ],
             "exam": "55"
         },
         {
             "code": "9384",
             "name": "Gareth Southgate",
-            "course": [5, 6, 8],
+            "course": [
+                5,
+                6,
+                8
+            ],
             "exam": "33"
         },
         {
             "code": "8327",
             "name": "Alan Shearer",
-            "course": [20, 20, 20],
+            "course": [
+                20,
+                20,
+                20
+            ],
             "exam": "100"
         },
         {
             "code": "2983",
             "name": "Les Ferdinand",
-            "course": [15, 17, 18],
+            "course": [
+                15,
+                17,
+                18
+            ],
             "exam": "92"
         },
         {
             "code": "0235",
             "name": "Brock Hampton",
-            "course": [12, 18, 10],
+            "course": [
+                12,
+                18,
+                10
+            ],
             "exam": "75"
-        },        {
+        },
+        {
             "code": "3875",
             "name": "Doyl Dubber",
-            "course": [17, 14, 2],
+            "course": [
+                17,
+                14,
+                2
+            ],
             "exam": "62"
-        },        {
+        },
+        {
             "code": "0605",
             "name": "Betty Croger",
-            "course": [15, 20, 13],
+            "course": [
+                15,
+                20,
+                13
+            ],
             "exam": "78"
-        } 
+        },
+        {
+            "code": "5671",
+            "name": "Bartolozzi Joaski",
+            "course": [
+                12,
+                5,
+                7
+            ],
+            "exam": 43
+        },
+        {
+            "code": "1152",
+            "name": "Jed Vector",
+            "course": [
+                13,
+                18,
+                19
+            ],
+            "exam": 89
+        }
     ]
 }

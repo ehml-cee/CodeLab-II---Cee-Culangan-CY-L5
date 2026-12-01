@@ -32,7 +32,8 @@ def load_students():
 
 #function to save student updates to .json file
 def save_students(students):
-    with open("studentMarks.json", "w") as file:
+    json_path = Path(__file__).parent / "studentMarks.json"
+    with open(json_path, "w") as file:
         json.dump({"marks": students}, file, indent=4)
 
 # method behind calculating results for the display of records
