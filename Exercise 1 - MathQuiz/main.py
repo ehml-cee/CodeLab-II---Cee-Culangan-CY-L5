@@ -309,6 +309,7 @@ class MathQuiz:
         else:
             if self.lifelines == 1:
                 self.lifelines = 2
+                self.stopTimer()
 
                 messagebox.showwarning(
                     "Incorrect!",
@@ -317,6 +318,7 @@ class MathQuiz:
 
                 self.entry.delete(0, tk.END)
                 self.entry.focus()
+                self.updateTimer()
 
             else:
                 self.active = False
