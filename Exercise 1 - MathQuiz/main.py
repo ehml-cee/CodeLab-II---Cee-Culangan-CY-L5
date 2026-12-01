@@ -17,7 +17,12 @@ class MathQuiz:
         self.logo = ImageTk.PhotoImage(logo)
         self.root.iconphoto(True, self.logo)
 
-        self.root.geometry("500x600")
+        window_width, window_height = 500, 600
+        screen_width = self.root.winfo_screenwidth()
+        screen_height = self.root.winfo_screenheight()
+        x = (screen_width - window_width) // 2
+        y = (screen_height - window_height) // 2
+        self.root.geometry(f"{window_width}x{window_height}+{x}+{y}")
         self.root.configure(bg="#F0F8E9")
         self.root.resizable(False, False)
 
